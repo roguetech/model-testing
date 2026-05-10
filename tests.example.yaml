@@ -1,0 +1,28 @@
+# Each entry is either a single `prompt` (completion) or `messages` (chat).
+# Checks: contains, not_contains, regex, min_length, max_length.
+
+- name: basic_math
+  prompt: "What is 2+2? Reply with just the number."
+  checks:
+    contains: ["4"]
+
+- name: code_gen
+  prompt: "Write a Python function `factorial(n)` that returns n!. Just the code."
+  checks:
+    contains: ["def", "return"]
+    min_length: 30
+
+- name: chat_capital
+  messages:
+    - role: system
+      content: "Answer in one word."
+    - role: user
+      content: "Capital of France?"
+  checks:
+    contains: ["Paris"]
+
+- name: follows_instruction
+  prompt: "Say the word: banana"
+  checks:
+    contains: ["banana"]
+    not_contains: ["sorry", "cannot"]
