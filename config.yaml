@@ -1,11 +1,12 @@
 backend: offline   # offline (in-process vllm.LLM) or online (vllm serve + OpenAI client)
-model: google/gemma-4-E4B-it
+model: google/gemma-4-E2B-it
 
 offline:
   dtype: auto
-  gpu_memory_utilization: 0.9
-  max_model_len: 4096
+  gpu_memory_utilization: 0.8
+  max_model_len: 1024
   trust_remote_code: false
+  quantization: fp8
 
 online:
   base_url: http://localhost:8000/v1
